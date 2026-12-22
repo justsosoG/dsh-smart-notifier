@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Task completion notifications",
+    "description": "Shows a native desktop notification on Windows or macOS when a task finishes, the model asks a question, or approval is required. Clicking a banner brings DeepSeek Harness back to the front. On activation it checks the OS notification permission and shows a guided dialog when something must be granted. Configure switches in cordis.patch.yml.",
+    "detail": "docs/DETAIL.md"
+  }
+}

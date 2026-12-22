@@ -1,0 +1,21 @@
+# dsh-smart-notifier bundle patch.
+#
+# Inserted once into the profile tree. All values below are the shipped defaults;
+# override any of them in your own profile patch after this entry.
+- insert:
+    - id: dsh-smart-notifier
+      name: 'dsh-smart-notifier'
+      config:
+        enabled: true
+        notifyOnTurnEnd: true
+        notifyOnQuestion: true
+        notifyOnApproval: true
+        suppressTurnEndAfterAsk: false
+        minTurnMs: 0
+        quietWhenActiveMs: 0
+        focusOnClick: true
+        sound: true
+        permissionCheck: true
+        permissionPrompt: true
+        permissionPromptCooldownMs: 86400000
+        title: 'DeepSeek Harness'

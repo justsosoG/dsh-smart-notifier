@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="dshSmartNotifierBell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5A96FF"/>
+      <stop offset="1" stop-color="#2C5FD6"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 5.2a7.6 7.6 0 0 0-7.6 7.6v4.3c0 1.4-.5 2.7-1.4 3.8l-1.1 1.3c-.6.7-.1 1.7.8 1.7h18.6c.9 0 1.4-1 .8-1.7l-1.1-1.3a5.8 5.8 0 0 1-1.4-3.8V12.8A7.6 7.6 0 0 0 18 5.2Z" fill="url(#dshSmartNotifierBell)"/>
+  <path d="M14.6 24.6a3.5 3.5 0 0 0 6.8 0Z" fill="#2C5FD6"/>
+  <circle cx="26.3" cy="10.3" r="5.6" fill="#2FBF71"/>
+  <path d="m23.9 10.3 1.7 1.7 3.2-3.3" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

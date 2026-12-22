@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "任务完成通知（Win/Mac）",
+    "description": "任务完成、模型提问或申请权限时，在 Windows 或 macOS 弹出原生桌面通知；点击通知可把 DeepSeek Harness 拉到前台。插件激活时会自动检查系统通知权限，缺失时弹框引导授权。可在 cordis.patch.yml 中配置开关。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "dsh-smart-notifier",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-platform desktop notifications for DeepSeek Harness on Windows and macOS: task finished, question pending, approval pending. Checks OS notification permissions on activation and guides the user to grant them.",
+  "license": "MIT",
+  "author": {
+    "name": "gupeng"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "macos",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "icon.icns",
+    "README.md",
+    "LICENSE",
+    "tools"
+  ],
+  "dsh": {
+    "category": "extension",
+    "displayName": "任务完成通知（Win/Mac）",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "meta": {
+    "title": "Task completion notifications",
+    "description": "Shows a native desktop notification on Windows or macOS when a task finishes, the model asks a question, or approval is required. Clicking a banner brings DeepSeek Harness back to the front. On activation it checks the OS notification permission and shows a guided dialog when something must be granted. Configure switches in cordis.patch.yml.",
+    "detail": "docs/DETAIL.md"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check lib/config.js && node --check lib/state.js && node --check lib/notifier.js && node --check lib/permissions.js && node --check lib/platforms/windows.js && node --check lib/platforms/macos.js",
+    "test": "node tools/smoke.mjs",
+    "toast": "node tools/send-test.mjs",
+    "permissions": "node tools/check-permissions.mjs",
+    "build:mac": "node tools/build-macos-helper.mjs"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "windows",
+    "macos",
+    "notification",
+    "toast"
+  ]
+}
