@@ -197,6 +197,22 @@ await testAsync('notifier respects concurrency cap and idle gate', async () => {
 	assert.equal(sent.length, 5);
 });
 
+await testAsync('a failing backend is logged as a failure, not as dispatched', async () => {
+	const lines = [];
+	const backend = {
+		async send() { throw new Error('every macOS notification channel failed'); }
+	};
+	const notifier = createNotifier(normalizeConfig({}), backend, {
+		logger: (level, message) => lines.push(`${level}:${message}`)
+	});
+	notifier.notify({ title: 'T', body: 'B' });
+	const keepAlive = setTimeout(() => {}, 500);
+	await new Promise((r) => setTimeout(r, 50));
+	clearTimeout(keepAlive);
+	assert.ok(lines.some((l) => l.includes('delivery failed')), `expected a failure log, got ${JSON.stringify(lines)}`);
+	assert.ok(!lines.some((l) => l.includes('dispatched')), 'must not claim success');
+});
+
 // --- Host apply with stub context ---
 await testAsync('apply registers global listeners and always calls next()', async () => {
 	const listeners = new Map();
